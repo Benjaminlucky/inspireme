@@ -5,8 +5,10 @@ import Link from "next/link";
 import { useModal } from "../../lib/ModalContext";
 
 const NAV_LINKS = [
+  { label: "Home", href: "/" },
   { label: "Services", href: "/services" },
   { label: "Portfolio", href: "/portfolio" },
+  { label: "Contact", href: "/contact" },
   { label: "About", href: "/about" },
   { label: "Insights", href: "/blog" },
 ];
