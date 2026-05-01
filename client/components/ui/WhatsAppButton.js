@@ -22,7 +22,7 @@ export default function WhatsAppButton() {
 
   // Stop pulse after first hover
   useEffect(() => {
-    if (hov) setPulse(false);
+    if (hov) Promise.resolve().then(() => setPulse(false));
   }, [hov]);
 
   // Show tooltip after 5s automatically, then hide after 4s

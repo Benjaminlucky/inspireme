@@ -47,7 +47,7 @@ export default function ContactModal() {
       const t = setTimeout(() => setMounted(true), 20);
       return () => clearTimeout(t);
     } else {
-      setMounted(false);
+      Promise.resolve().then(() => setMounted(false));
     }
   }, [isOpen]);
 

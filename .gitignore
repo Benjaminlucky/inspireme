@@ -59,3 +59,5 @@ pnpm-debug.log*
 
 # Verify it was created
 Get-Content .gitignore
+# Local Netlify folder
+.netlify

@@ -102,7 +102,7 @@ function StatItem({ stat, index, visible, last }) {
 
   useEffect(() => {
     if (!visible || triggered) return;
-    setTriggered(true);
+    Promise.resolve().then(() => setTriggered(true));
 
     const delay = index * 120;
     const timer = setTimeout(() => {

@@ -135,7 +135,7 @@ function StatRow({ stat, index, visible, last }) {
 
   useEffect(() => {
     if (!visible || triggered) return;
-    setTriggered(true);
+    Promise.resolve().then(() => setTriggered(true));
     const delay = index * 150;
     const timer = setTimeout(() => {
       const duration = 1600;
@@ -165,15 +165,15 @@ function StatRow({ stat, index, visible, last }) {
         gridTemplateColumns: "1fr 2fr",
         gap: "clamp(32px, 5vw, 80px)",
         alignItems: "center",
-        padding: "clamp(32px, 4vw, 52px) 0",
         borderBottom: last ? "none" : "1px solid rgba(255,255,255,0.06)",
         background: hov ? "rgba(249,80,6,0.02)" : "transparent",
         transition: "background 0.4s ease",
         opacity: visible ? 1 : 0,
         transform: visible ? "translateX(0)" : "translateX(-24px)",
         transitionProperty: "opacity, transform, background",
-        transitionDuration: `0.9s, 0.9s, 0.4s`,
-        transitionTimingFunction: `cubic-bezier(0.16,1,0.3,1), cubic-bezier(0.16,1,0.3,1), ease`,
+        transitionDuration: "0.9s, 0.9s, 0.4s",
+        transitionTimingFunction:
+          "cubic-bezier(0.16,1,0.3,1), cubic-bezier(0.16,1,0.3,1), ease",
         transitionDelay: `${0.1 + index * 0.1}s, ${0.1 + index * 0.1}s, 0s`,
         borderRadius: "4px",
         padding: "clamp(28px, 3.5vw, 44px) clamp(12px, 2vw, 24px)",
