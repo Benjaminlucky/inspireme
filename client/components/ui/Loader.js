@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 
-export default function Cursor() {
+export default function Loader() {
   const dotRef = useRef(null);
   const ringRef = useRef(null);
   const mouse = useRef({ x: 0, y: 0 });
@@ -11,6 +11,7 @@ export default function Cursor() {
   const [visible, setVisible] = useState(false);
   const [clicking, setClicking] = useState(false);
   const [hovering, setHovering] = useState(false);
+  const [pingPos, setPingPos] = useState({ x: 0, y: 0 });
 
   useEffect(() => {
     // Hide on touch devices
@@ -38,6 +39,7 @@ export default function Cursor() {
     };
 
     // Lag animation for ring
+    let frameCount = 0;
     const animate = () => {
       const lag = 0.1;
       ring.current.x += (mouse.current.x - ring.current.x) * lag;
@@ -48,6 +50,12 @@ export default function Cursor() {
       }
       if (ringRef.current) {
         ringRef.current.style.transform = `translate(${ring.current.x}px, ${ring.current.y}px) translate(-50%, -50%)`;
+      }
+
+      // Update ping position state every 3 frames to avoid excessive re-renders
+      frameCount++;
+      if (frameCount % 3 === 0) {
+        setPingPos({ x: ring.current.x, y: ring.current.y });
       }
 
       rafRef.current = requestAnimationFrame(animate);
@@ -76,7 +84,7 @@ export default function Cursor() {
       observer.disconnect();
       if (rafRef.current) cancelAnimationFrame(rafRef.current);
     };
-  }, []);
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
     <>
@@ -138,7 +146,7 @@ export default function Cursor() {
             border: "1px solid var(--color-orange)",
             borderRadius: "50%",
             opacity: 0,
-            transform: `translate(${ring.current.x}px, ${ring.current.y}px) translate(-50%, -50%)`,
+            transform: `translate(${pingPos.x}px, ${pingPos.y}px) translate(-50%, -50%)`,
             animation: "cursorPing 1s ease-out infinite",
           }}
         />

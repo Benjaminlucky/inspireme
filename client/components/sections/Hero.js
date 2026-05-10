@@ -3,9 +3,9 @@
 import { useEffect, useState } from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
-import { useModal } from "../../lib/ModalContext";
+import { useModal } from "@/lib/ModalContext";
 
-const HeroScene = dynamic(() => import("@/components/three/HeroScene"), {
+const HeroScene = dynamic(() => import("@/components/three/HeroCanvas"), {
   ssr: false,
   loading: () => null,
 });
